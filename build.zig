@@ -28,7 +28,11 @@ pub fn build(b: *std.Build) void {
 
     const run_demo = b.addRunArtifact(demo);
     run_demo.step.dependOn(b.getInstallStep());
-    if (b.args) |args| run_demo.addArgs(args);
+    if (@hasDecl(std.Build.Step.Run, "addPassthruArgs")) {
+        run_demo.addPassthruArgs();
+    } else if (b.args) |args| {
+        run_demo.addArgs(args);
+    }
     const run_step = b.step("run", "Run the Thrawn demonstration CLI");
     run_step.dependOn(&run_demo.step);
 
