@@ -4,17 +4,17 @@ Thrawn is a Zig library. Applications depend on it through the Zig package manag
 
 ## Released version
 
-After a release tag exists, add a specific version to an application:
+Use Zig 0.16.0 or 0.17.1 to add Thrawn v0.3.0 to an application.
 
 ```sh
-zig fetch --save git+https://github.com/chrisbirster/thrawn#v0.1.0
+zig fetch --save git+https://github.com/chrisbirster/thrawn#v0.3.0
 ```
 
 Pinning a release tag keeps builds reproducible and avoids depending on the moving `dev` branch.
 
 ## Development version
 
-To test the current repository before the first release:
+To test the latest commit on the default branch, omit the tag.
 
 ```sh
 zig fetch --save git+https://github.com/chrisbirster/thrawn

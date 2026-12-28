@@ -6,6 +6,8 @@ The project follows Semantic Versioning.
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-28
+
 ### Added
 
 - Explicit context lifetime contract: positional arguments and parsed option values are borrowed for the duration of the current handler or hook invocation.
@@ -15,7 +17,7 @@ The project follows Semantic Versioning.
 
 ### Changed
 
-- Development version advanced to `0.3.0-dev`.
+- The build script forwards arguments for `zig build run -- …` on Zig 0.17.1 and retains compatibility with Zig 0.16.0.
 
 ## 0.2.0 - 2026-08-23
 

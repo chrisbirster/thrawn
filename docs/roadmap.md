@@ -21,16 +21,9 @@ Implemented and validated across Linux, macOS ARM64, macOS x86_64, and Windows x
 
 Deez is the first substantial external consumer and is used to identify framework ergonomics and correctness gaps.
 
-## v0.3.0 — Context lifetime safety
+## v0.3.0 — Context lifetime safety and Zig 0.17.1
 
-In development:
-
-- document `Context` argument and option views as borrowed for the current handler/hook invocation
-- provide owned duplication helpers for arguments and option values
-- cover retained-value behavior after parser teardown
-- backfill Deez to use the owned API at application boundaries
-
-The goal is to make ownership explicit without forcing allocations on handlers that consume values synchronously.
+Arguments and options are borrowed during a handler or hook. The [ownership guide](lifetimes.md) covers copying values into application-owned memory and freeing them after parser teardown. The build script supports Zig 0.17.1 alongside 0.16.0.
 
 ## After v0.3.0
 
@@ -40,7 +33,7 @@ Priorities should continue to come from consumer pressure. Likely work includes:
 2. required-state ergonomics such as `requireState(T)` if repeated consumer code justifies it
 3. more structured framework errors for applications that need custom terminal UX
 4. parser fuzzing for option clusters, `--`, aliases, globals, nested commands, and variadic arguments
-5. a second substantial external consumer so the API is not optimized only around Deez
+5. exercise command composition with [zk](https://github.com/chrisbirster/zk) alongside Deez
 6. public API audit and accidental-surface removal
 7. migration/deprecation policy before API freeze
 
