@@ -84,3 +84,18 @@ jobs:
       - name: Consumer package release-safe
         working-directory: tests/consumer
         run: zig build -Doptimize=ReleaseSafe
+
+  zig-017:
+    name: Zig 0.17.1 compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - run: zig build test examples
+      - name: Verify build argument forwarding
+        run: zig build run -- fleet status | grep -Fx "The fleet is operating within parameters."
+      - name: Verify consumer package
+        working-directory: tests/consumer
+        run: zig build

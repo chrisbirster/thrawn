@@ -2,7 +2,7 @@
 
 **Command with precision.**
 
-Thrawn is a composable command-tree framework for Zig 0.16. It provides the mechanics shared by serious command-line applications while leaving application state and domain logic to the application.
+Thrawn is a composable command-tree framework for Zig 0.16.0 and 0.17.1. It handles command routing, options, help and completion while your application owns its state and logic.
 
 ## Features
 
@@ -31,10 +31,10 @@ Thrawn is a composable command-tree framework for Zig 0.16. It provides the mech
 
 ## Add Thrawn to a Zig project
 
-For a tagged release, replace `<version>` with the release you want to pin:
+Pin Thrawn v0.3.0 with the Zig package manager.
 
 ```sh
-zig fetch --save git+https://github.com/chrisbirster/thrawn#v<version>
+zig fetch --save git+https://github.com/chrisbirster/thrawn#v0.3.0
 ```
 
 Then expose the dependency module from your `build.zig` and import it normally:
